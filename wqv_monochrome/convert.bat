@@ -1,12 +1,21 @@
-::Start by dividing the pdb into individual files
-par x pdb/wqvlinkdb.pdb
+@echo off
+cd /d "%~dp0"
+
+::Pick a Python launcher (py if installed, otherwise python)
+set PY=python
+where py >nul 2>nul && set PY=py -3
 
 ::clean work directory
-del work\*.pdr*
+del /q work\*.pdr* 2>nul
 
-::move all extracted files to source directory
-for /r  %%x in (*.pdr) do move "%%x" "work"
-::for /r  %%x in (*.pdr) do move "%%x" work
+::Start by dividing the pdb into individual files
+"%~dp0par.exe" x pdb\wqvlinkdb.pdb
+
+::move all extracted files to work directory
+move /y *.pdr work >nul
 
 ::execute python script to extract bitmaps
-py -3 wqv.py
+%PY% wqv.py
+echo.
+echo Done. Converted images are in the "out" folder.
+pause

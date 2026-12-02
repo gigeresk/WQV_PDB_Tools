@@ -11,7 +11,7 @@ dir_list = os.listdir(path)
 
 
 #Open all images in work directory
-for fn in dir_list:
+for fn in [f for f in dir_list if f.lower().endswith(".jpg")]:
     filename_full = path + fn
     with open(filename_full, "rb") as f:
         ba = bytearray(f.read())
